@@ -1,0 +1,13 @@
+version: "3.8"
+
+services:
+  asiaventure-admin-dashboard:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: asiaventure-admin-dashboard
+    env_file:
+      - .env
+    ports:
+      - "3787:3787"
+    restart: on-failure

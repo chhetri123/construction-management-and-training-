@@ -1,0 +1,17 @@
+version: "3.8"
+
+services:
+  api:
+    build: .
+    container_name: asiaventures-api
+    ports:
+      - "3786:3786"
+    volumes:
+      # Mount uploads directory to host machine
+      - ./src/uploads:/usr/src/app/src/uploads
+      # Mount environment file
+      - ./.env:/usr/src/app/.env:ro
+    env_file:
+      - .env
+    network_mode: host
+    restart: unless-stopped

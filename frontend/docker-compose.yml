@@ -1,0 +1,13 @@
+version: "3.8"
+
+services:
+  asiaventure-frontend:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: asiaventure-frontend
+    env_file:
+      - .env
+    ports:
+      - "3788:3788"
+    restart: on-failure

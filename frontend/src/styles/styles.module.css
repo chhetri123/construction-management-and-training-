@@ -1,0 +1,63 @@
+.termsContent {
+  max-height: 70vh;
+  overflow-y: auto;
+  padding-right: 20px;
+}
+
+@media (max-width: 768px) {
+  .termsContent {
+    max-height: none;
+    overflow-y: visible;
+    padding-right: 16px;
+    padding-bottom: 80px; /* Add some bottom padding for mobile */
+  }
+}
+
+.termsContent {
+  -ms-overflow-style: none; /* IE and Edge */
+  scrollbar-width: none; /* Firefox */
+}
+
+.termsContent::-webkit-scrollbar {
+  display: none; /* Chrome, Safari and Opera */
+}
+
+@media (max-width: 768px) {
+  .termsContent::-webkit-scrollbar {
+    display: initial; /* Show scrollbar on mobile */
+  }
+  .termsContent {
+    -ms-overflow-style: auto;
+    scrollbar-width: auto;
+  }
+}
+
+.sidebarNav {
+  border-right: 1px solid #e5e7eb;
+  padding-right: 20px;
+}
+
+.sidebarButton {
+  position: relative;
+  transition: all 0.3s ease;
+}
+
+.sidebarButton::after {
+  content: "";
+  position: absolute;
+  right: -21px;
+  top: 0;
+  height: 100%;
+  width: 2px;
+  background: #ff8a00;
+  transform: scaleY(0);
+  transition: transform 0.3s ease;
+}
+
+.sidebarButton.active {
+  color: #ff8a00;
+}
+
+.sidebarButton.active::after {
+  transform: scaleY(1);
+}
